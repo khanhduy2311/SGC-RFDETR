@@ -19,16 +19,13 @@
 
 Khi ảnh drone được thu về 512 × 512, người đi bộ và xe ở xa có thể chỉ chiếm vài pixel. Đồ án kiểm tra độ bất đồng định vị của các nhóm query trong **RF-DETR Small** và bổ sung loss SGC để ưu tiên các vật thể nhỏ. Thí nghiệm mở rộng kiểm tra suy luận chia vùng để tăng chi tiết đầu vào.
 
-### 🔎 Giới hạn độ phân giải của RF-DETR trên ảnh drone
+### 🔎 Các nhóm query định vị vật thể nhỏ kém nhất quán
 
-Paper RF-DETR ghi nhận rằng tăng độ phân giải đầu vào giúp phát hiện vật thể nhỏ tốt hơn nhưng làm tăng thời gian suy luận. Hai hình dưới minh họa sự đánh đổi này bằng **cùng một người đi bộ trong ảnh VisDrone validation số 6472**. Cả hai vùng được phóng lên để dễ quan sát. [Paper RF-DETR, mục 3 – Image Resolution](https://arxiv.org/html/2511.09554v1#S3)
+Trong RF-DETR, nhiều nhóm query có thể dự đoán hộp cho cùng một vật thể khi huấn luyện. Nhóm đo mức lệch giữa từng cặp hộp đã ghép với cùng nhãn thật bằng **1 − IoU**. Giá trị càng cao, hai hộp càng ít chồng lên nhau.
 
-| Ảnh gốc · 1.920 × 1.080 | Sau khi thu toàn ảnh về 512 × 512 |
-|:---:|:---:|
-| ![Người đi bộ trong khung xanh trên ảnh gốc](examples/resolution-original.jpg) | ![Cùng người đi bộ trong khung vàng sau khi thu nhỏ toàn ảnh](examples/resolution-512.jpg) |
-| Hộp nhãn rộng **11 px**, cao **30 px** | Hộp nhãn chỉ còn khoảng **3 × 14 px** |
+![Mức bất đồng trung bình giữa các nhóm query trên 200 ảnh validation: vật thể nhỏ 0,260, vừa 0,059 và lớn 0,011](examples/h1.png)
 
-Khung màu đánh dấu vị trí nhãn thật. Ở đầu vào 512 × 512, người đi bộ chỉ còn rộng khoảng ba pixel. [Cặp ảnh dự đoán bên dưới](#-inference-trên-cùng-một-người-đi-bộ) cho thấy cùng checkpoint G3 phát hiện người này khi chạy chia vùng.
+Trên **200 ảnh VisDrone validation**, baseline B0 có độ bất đồng trung bình **0,260** với vật thể nhỏ, **0,059** với vật thể vừa và **0,011** với vật thể lớn. Bất đồng cao đi cùng sai số định vị lớn hơn (Spearman **0,846**). Đây là quan sát của **đồ án trên B0**. Từ quan sát đó, nhóm thiết kế loss SGC để kéo các hộp của cùng vật thể về một vị trí đồng thuận, ưu tiên vật thể nhỏ.
 
 ## 🧩 Phương pháp
 
@@ -51,6 +48,15 @@ Sơ đồ, công thức loss và lịch λ(t) có trong [slide](presentation/SGC
 | **G3 chia vùng** | **12,401** | **21,458** |
 
 G3 chia vùng cao hơn B0 toàn ảnh **5,259 điểm AP_small** và **4,843 điểm AP tổng**. Chia vùng tạo phần lớn mức tăng, đồng thời cần nhiều lượt xử lý mỗi ảnh. Đây là thực nghiệm thăm dò trên test-dev đã được dùng trong các đợt trước. Xem [chênh lệch theo seed](results/refinement.json), [ablation](results/sgc-validation.json) và [đợt crop khi huấn luyện](results/crop-guidance.json).
+
+### Vì sao thử thêm suy luận chia vùng?
+
+Paper RF-DETR ghi nhận sự đánh đổi giữa độ phân giải, khả năng phát hiện vật thể nhỏ và thời gian suy luận. Trong ảnh VisDrone số 6472, khi thu toàn ảnh về đầu vào 512 × 512, chiều rộng của người đi bộ giảm từ 11 pixel xuống còn khoảng 3 pixel. Hai hình phóng cùng một vùng để minh họa lượng chi tiết còn lại. Khung màu đánh dấu nhãn thật. [RF-DETR, mục Image Resolution](https://arxiv.org/html/2511.09554v1#S3)
+
+| Ảnh gốc · 1.920 × 1.080 | Sau khi thu toàn ảnh về 512 × 512 |
+|:---:|:---:|
+| ![Người đi bộ trong khung xanh trên ảnh gốc](examples/resolution-original.jpg) | ![Cùng người đi bộ trong khung vàng sau khi thu nhỏ toàn ảnh](examples/resolution-512.jpg) |
+| Hộp nhãn rộng **11 px**, cao **30 px** | Hộp nhãn chỉ còn khoảng **3 × 14 px** |
 
 ### 🔍 Inference trên cùng một người đi bộ
 
