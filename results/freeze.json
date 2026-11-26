@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "policy": "test-dev after validation selection; no tuning from test",
+  "runs": [
+    {
+      "run_dir": ".remote-runs/visdrone_B0_seed42_20261111/run",
+      "name": "B0",
+      "seed": 42,
+      "config_sha256": "bfee38abe51fc4797429dce840b52df7cabb864416c2f86783750acc35f2cf76",
+      "checkpoint_sha256": "7246c400b88cdba0509b6fbd617618f44100216b7d84382d8cc98b85fcd753b2",
+      "data_manifest_sha256": "202f8de753123ebc3727aa0ef7aacefe72b86b397c3d86fac5711c019f834ea2",
+      "test_coco_sha256": "d5b6bfc8a80a143cf7e476c57b47d144fdc04cf46afa851534fbc89596b3df15",
+      "test_original_sha256": "83b56f1c73fa70eee91d46ea42a7ae05e9615c160cdd781139e851b2c9bb1d44"
+    },
+    {
+      "run_dir": ".remote-runs/visdrone_ablation_main_20261112/runs/G3_seed42",
+      "name": "G3",
+      "seed": 42,
+      "config_sha256": "ee06e0591ccce3b827e6c8646b979f5d803af6bd0f13cff5354a489fe6146b48",
+      "checkpoint_sha256": "ab3a0ed18ef8a1175cddd27a6c5949c072ea081765d16fad4e023ffe4999d83e",
+      "data_manifest_sha256": "202f8de753123ebc3727aa0ef7aacefe72b86b397c3d86fac5711c019f834ea2",
+      "test_coco_sha256": "d5b6bfc8a80a143cf7e476c57b47d144fdc04cf46afa851534fbc89596b3df15",
+      "test_original_sha256": "83b56f1c73fa70eee91d46ea42a7ae05e9615c160cdd781139e851b2c9bb1d44"
+    },
+    {
+      "run_dir": ".remote-runs/visdrone_repeat_seed123_20261114/runs/B0_seed123",
+      "name": "B0",
+      "seed": 123,
+      "config_sha256": "cfda02c285363e90fc4e09b4cc0cebdca2dba11c9842cd4ff232e91a38c04d82",
+      "checkpoint_sha256": "97a5098da6419b4f8a5f1913a59b118529712a50cdb9486eac2a22228b2403b2",
+      "data_manifest_sha256": "202f8de753123ebc3727aa0ef7aacefe72b86b397c3d86fac5711c019f834ea2",
+      "test_coco_sha256": "d5b6bfc8a80a143cf7e476c57b47d144fdc04cf46afa851534fbc89596b3df15",
+      "test_original_sha256": "83b56f1c73fa70eee91d46ea42a7ae05e9615c160cdd781139e851b2c9bb1d44"
+    },
+    {
+      "run_dir": ".remote-runs/visdrone_repeat_seed2026_20261114/runs/B0_seed2026",
+      "name": "B0",
+      "seed": 2026,
+      "config_sha256": "7f833d81e633875f6d0c4b8c33e58e258cb3441488ae40cc73a1f9a77029ce8a",
+      "checkpoint_sha256": "bbc159c28c2f660f087b62239707c503e6b35d7189001e5a55bf7b4604add6f7",
+      "data_manifest_sha256": "202f8de753123ebc3727aa0ef7aacefe72b86b397c3d86fac5711c019f834ea2",
+      "test_coco_sha256": "d5b6bfc8a80a143cf7e476c57b47d144fdc04cf46afa851534fbc89596b3df15",
+      "test_original_sha256": "83b56f1c73fa70eee91d46ea42a7ae05e9615c160cdd781139e851b2c9bb1d44"
+    },
+    {
+      "run_dir": ".remote-runs/visdrone_repeat_seed2026_20261114/runs/G3_seed2026",
+      "name": "G3",
+      "seed": 2026,
+      "config_sha256": "131bdf1f028e69d111b0f37654b960750637a2e3edc7cdaec540a8f319260d4e",
+      "checkpoint_sha256": "3ba588aee9248e98d14ac9702470eb9f308b475fd7b4f3d0b939d21efdd7d969",
+      "data_manifest_sha256": "202f8de753123ebc3727aa0ef7aacefe72b86b397c3d86fac5711c019f834ea2",
+      "test_coco_sha256": "d5b6bfc8a80a143cf7e476c57b47d144fdc04cf46afa851534fbc89596b3df15",
+      "test_original_sha256": "83b56f1c73fa70eee91d46ea42a7ae05e9615c160cdd781139e851b2c9bb1d44"
+    },
+    {
+      "run_dir": ".remote-runs/visdrone_G3_seed123_recovery_20261116/runs/G3_seed123",
+      "name": "G3",
+      "seed": 123,
+      "config_sha256": "8260dc8d83435599520fe869a5e212625a136d36f93cce27372688c54a52c158",
+      "checkpoint_sha256": "f6162705646ba414f70b6bdd646cd5ff4a945e0153d9dec35ee216bcfe321303",
+      "data_manifest_sha256": "202f8de753123ebc3727aa0ef7aacefe72b86b397c3d86fac5711c019f834ea2",
+      "test_coco_sha256": "d5b6bfc8a80a143cf7e476c57b47d144fdc04cf46afa851534fbc89596b3df15",
+      "test_original_sha256": "83b56f1c73fa70eee91d46ea42a7ae05e9615c160cdd781139e851b2c9bb1d44"
+    }
+  ],
+  "freeze_id": "e3b73bf83f2b9351c5989aae2b0996221ba1028d356ca7b7c1c48b2b4e0e2359"
+}

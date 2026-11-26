@@ -1,0 +1,59 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 3993e887..37a18ad4 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -226,6 +226,13 @@ uv run twine check --strict dist/*
+ 
+ ### Key Patterns
+ 
++**Local SGC research fork:** `SetCriterion.research_extension` is an optional
++training-only module. It receives final decoder outputs, targets, already computed
++Hungarian indices, and the original box normalizer. Its returned loss dictionary is
++merged on both criterion paths. `None` retains the original losses; no inference
++module or model parameter is changed. The surrounding SGC project owns extension
++configuration and tests.
++
+ **Augmentations:**
+ 
+ - **Training** uses torchvision-native transforms **unless Albumentations is installed** — `augmentation_backend="cpu"` (the default) then auto-selects Albumentations and injects the default `AUG_CONFIG`, even when `aug_config=None`. Identical training code therefore resolves differently across environments; pass `augmentation_backend="torchvision"` to pin the torchvision pipeline regardless of what is installed. This backend selection only reaches the dataset builders: `_route_transforms` chooses Albumentations only for `image_set == "train"`, so validation always stays on torchvision, and prediction (`src/rfdetr/_prediction/core.py`) and export (`src/rfdetr/export/prepare.py`) call torchvision preprocessing directly — do not change inference/export behavior based on the training backend.
+diff --git a/src/rfdetr/models/criterion.py b/src/rfdetr/models/criterion.py
+index f30f4caf..db1181d1 100644
+--- a/src/rfdetr/models/criterion.py
++++ b/src/rfdetr/models/criterion.py
+@@ -568,6 +568,9 @@ class SetCriterion(nn.Module):
+         self.num_keypoints_per_class = num_keypoints_per_class or []
+         self._compile_batched_detection_losses = False
+         self._compiled_batched_detection_losses: Callable[..., tuple[Tensor, Tensor, Tensor, Tensor]] | None = None
++        # SGC fork: optional training-only final-decoder extension. Reuse the
++        # upstream assignments; None preserves the original criterion exactly.
++        self.research_extension: nn.Module | None = None
+ 
+     @staticmethod
+     def _output_device(outputs: dict[str, Any]) -> torch.device:
+@@ -1398,6 +1401,12 @@ class SetCriterion(nn.Module):
+         else:
+             num_boxes = num_boxes.to(device=self._output_device(outputs), dtype=torch.float)
+ 
++        research_losses = (
++            self.research_extension(outputs_without_aux, targets, all_indices[0], num_boxes)
++            if self.training and self.research_extension is not None
++            else {}
++        )
++
+         # Labels and boxes are both requested by every detection configuration, so build their
+         # shared matched tensors once per output layer before either loss consumes them.
+         has_detection_targets = {"labels", "boxes"} <= set(self.losses)
+@@ -1411,6 +1420,7 @@ class SetCriterion(nn.Module):
+             losses = {}
+             for suffix, layer_losses in zip(layer_suffixes, batched_losses, strict=True):
+                 losses.update({key + suffix: value for key, value in layer_losses.items()})
++            losses.update(research_losses)
+             return losses
+ 
+         losses = {}
+@@ -1427,4 +1437,5 @@ class SetCriterion(nn.Module):
+                 layer_losses = self.get_loss(loss, layer_outputs, targets, indices, num_boxes, **kwargs)
+                 losses.update({key + suffix: value for key, value in layer_losses.items()})
+ 
++        losses.update(research_losses)
+         return losses

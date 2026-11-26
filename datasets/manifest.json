@@ -1,0 +1,43 @@
+{
+  "source_catalog": "https://github.com/VisDrone/VisDrone-Dataset",
+  "verified_at_utc": "2026-11-11T14:39:41.882458+00:00",
+  "archives": [
+    {
+      "archive": "VisDrone2019-DET-train.zip",
+      "source_url": "https://drive.google.com/file/d/1a2oHjcEcwXP8oUF95qiwrqzACb2YlUhn/view",
+      "bytes": 1549875511,
+      "sha256": "86a77eba93137bfc16e4993860de9245b0675c0dba0d3ab98fb458699e256f84",
+      "images": 6471,
+      "annotations": 6471,
+      "all_zip_member_crc_verified": true,
+      "non_dataset_metadata": [],
+      "existing_extraction_reverified": true
+    },
+    {
+      "archive": "VisDrone2019-DET-val.zip",
+      "source_url": "https://drive.google.com/file/d/1bxK5zgLn0_L8x276eKkuYA_FzwCIjb59/view",
+      "bytes": 81638851,
+      "sha256": "abeea063037e5d20398837deb11084e652402a34ddf4f207bdf541a6f2a35ef9",
+      "images": 548,
+      "annotations": 548,
+      "all_zip_member_crc_verified": true,
+      "non_dataset_metadata": [
+        "VisDrone2019-DET-val/.DS_Store"
+      ],
+      "existing_extraction_reverified": true
+    },
+    {
+      "archive": "VisDrone2019-DET-test-dev.zip",
+      "source_url": "https://drive.google.com/file/d/1PFdW_VFSCfZ_sTSZAGjQdifF_Xd5mf0V/view",
+      "bytes": 311045829,
+      "sha256": "78b0c5078a14ee43d0b803a354e76016d7260d1704cfd1c2dc821858d839e261",
+      "images": 1610,
+      "annotations": 1610,
+      "all_zip_member_crc_verified": true,
+      "non_dataset_metadata": [],
+      "existing_extraction_reverified": true
+    }
+  ],
+  "total_images": 8629,
+  "note": "SHA256 records the acquired official downloads; CRC verifies ZIP integrity."
+}

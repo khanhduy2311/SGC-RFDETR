@@ -1,0 +1,110 @@
+[
+  {
+    "name": "B0_seed42",
+    "asset": "B0_seed42.pt",
+    "bytes": 127455650,
+    "config": "models/B0_seed42/config.json"
+  },
+  {
+    "name": "G3_seed42",
+    "asset": "G3_seed42.pt",
+    "bytes": 127455650,
+    "config": "models/G3_seed42/config.json"
+  },
+  {
+    "name": "B0_seed123",
+    "asset": "B0_seed123.pt",
+    "bytes": 127455650,
+    "config": "models/B0_seed123/config.json"
+  },
+  {
+    "name": "B0_seed2026",
+    "asset": "B0_seed2026.pt",
+    "bytes": 127455650,
+    "config": "models/B0_seed2026/config.json"
+  },
+  {
+    "name": "G3_seed2026",
+    "asset": "G3_seed2026.pt",
+    "bytes": 127455650,
+    "config": "models/G3_seed2026/config.json"
+  },
+  {
+    "name": "G3_seed123",
+    "asset": "G3_seed123.pt",
+    "bytes": 127455650,
+    "config": "models/G3_seed123/config.json"
+  },
+  {
+    "name": "G0_seed42",
+    "asset": "G0_seed42.pt",
+    "bytes": 127455650,
+    "config": "models/G0_seed42/config.json"
+  },
+  {
+    "name": "G1_seed42",
+    "asset": "G1_seed42.pt",
+    "bytes": 127455650,
+    "config": "models/G1_seed42/config.json"
+  },
+  {
+    "name": "G2_seed42",
+    "asset": "G2_seed42.pt",
+    "bytes": 127455650,
+    "config": "models/G2_seed42/config.json"
+  },
+  {
+    "name": "R010_seed42",
+    "asset": "R010_seed42.pt",
+    "bytes": 127455650,
+    "config": "models/R010_seed42/config.json"
+  },
+  {
+    "name": "R005_seed42",
+    "asset": "R005_seed42.pt",
+    "bytes": 127455650,
+    "config": "models/R005_seed42/config.json"
+  },
+  {
+    "name": "L100_seed42",
+    "asset": "L100_seed42.pt",
+    "bytes": 127455650,
+    "config": "models/L100_seed42/config.json"
+  },
+  {
+    "name": "R020_seed42",
+    "asset": "R020_seed42.pt",
+    "bytes": 127455650,
+    "config": "models/R020_seed42/config.json"
+  },
+  {
+    "name": "L100_seed2026",
+    "asset": "L100_seed2026.pt",
+    "bytes": 127455650,
+    "config": "models/L100_seed2026/config.json"
+  },
+  {
+    "name": "L100_seed123",
+    "asset": "L100_seed123.pt",
+    "bytes": 127455650,
+    "config": "models/L100_seed123/config.json"
+  },
+  {
+    "name": "CropA_seed42",
+    "asset": "CropA_seed42.pt",
+    "bytes": 127493410,
+    "config": "models/CropA_seed42/config.json"
+  },
+  {
+    "name": "CropB_seed42",
+    "asset": "CropB_seed42.pt",
+    "bytes": 127493410,
+    "config": "models/CropB_seed42/config.json"
+  },
+  {
+    "name": "CropC_seed42",
+    "asset": "CropC_seed42.pt",
+    "bytes": 127493410,
+    "config": "models/CropC_seed42/config.json"
+  }
+]

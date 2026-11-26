@@ -1,0 +1,18 @@
+{
+  "files": {
+    "scripts/crop_resources.py": "02338a36cc20a4da31177083ff1f15728d160dd7e59630a87ab374c1bc3a1bc4",
+    "scripts/crop_teacher.py": "b7d7a4d4525a480acce9251c7ab8727ab027521170c359b4cb7e1fa6d2517aeb",
+    "scripts/crop_prepare.py": "b51a5a8f8cb7ae983885724ead988fef885f6eb0eba32d15fee21f01f388a1d4",
+    "scripts/crop_student.py": "3ba61fab197a07ec596f6ab5f66400922405bd9b06ba98e7c0799cb9b066fc6e",
+    "scripts/crop_evaluate.py": "d5be612c9f4291ff81ae6b66ade0301f46dda2c269c0e640e7dd6cc0f1c7ce27",
+    "scripts/crop_campaign.py": "47039159bef5c8af0355afa616bd5ba491fbc4fe20e4e530f9be8ea1c1327070",
+    "scripts/refinement_task.py": "7fcf44e6b1e0d9c4d3655c3b3f29f31a298d71337ab371f69a579af98ecfcaad",
+    "scripts/paired_small_recall.py": "62c2f7fd22b6e3f19169c9d89fa1bd631e8275f41f4011cb68c2dcb7fb927de9",
+    "scripts/nas_storage.py": "7b805be7c598014a7efab4944236270d6d4c81119d2b8236e3df062ff3c0f5ba",
+    ".remote-runs/crop_guidance_20261122/plan.json": "556d94cde8e661b7a8d532acb2fa6e11d52eba44739f33d033599db2dbf646ee"
+  },
+  "teacher": "Fixed B0 seed42 for every student. One deterministic GT-centered 512px train-only window per image. Complete small objects eligible; same-class one-to-one IoU assignment; require IoU >=0.5 and score>=0.05.",
+  "continuation": "All arms start from same seed-paired selected B0. Four epochs of AdamW, backbone lr 1e-6 and head 1e-5, 2 images / 4 views per microbatch, 4-way accumulation, BF16, no EMA, fixed last epoch. Crop loss coefficient 0.10, threshold advantage 0.02 over student.",
+  "evaluation": "Single full 512 square FP32 on .150 all arms, COCO maxDets100 and VisDrone metrics. Pair C-A, C-B, B-A and each arm against frozen B0 in the same FP32 protocol. Test-dev was previously observed. No use of test metrics in selecting run or checkpoint.",
+  "deadline_utc": "2026-11-24T06:35:39.794816+00:00"
+}

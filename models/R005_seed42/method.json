@@ -1,0 +1,7 @@
+{
+  "method": "relative_consensus_v1",
+  "coefficient": 0.05,
+  "source_sha256": "ffee68ca50ba20d78fa402a0d8a6da689b4e4fa01f0266420c225229d9b74111",
+  "post_test_exploratory": true,
+  "pilot": false
+}

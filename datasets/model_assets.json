@@ -1,0 +1,11 @@
+{
+  "filename": "rf-detr-small.pth",
+  "relative_path": ".cache/weights/rf-detr-small.pth",
+  "bytes": 386045550,
+  "source_url": "https://repo.roboflow.com/rfdetr/small_coco/checkpoint_best_regular.pth",
+  "upstream_md5": "fb37061c1af7bace359c91b723a8d5c1",
+  "upstream_md5_verified": true,
+  "sha256": "d81979a9213a2109345158ce9232668df4c1ae52e9b8db3f2ec0a8cbad959b33",
+  "includes_backbone": true,
+  "additional_coco_images_required": false
+}

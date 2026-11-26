@@ -1,0 +1,5 @@
+extends: base.yaml
+name: G1
+output_dir: runs/G1_seed42
+sgc:
+  enabled: true

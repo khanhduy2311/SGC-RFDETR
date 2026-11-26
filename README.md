@@ -1,0 +1,77 @@
+<div align="center">
+
+# SGC-RFDETR
+
+**Scale-Guided Cross-Group Consistency Learning for Small Object Detection**
+
+Đồ án thị giác máy tính · RF-DETR Small · VisDrone2019-DET
+
+[![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.6-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![VisDrone](https://img.shields.io/badge/Dataset-VisDrone2019--DET-C00000)](https://github.com/VisDrone/VisDrone-Dataset)
+[![Release](https://img.shields.io/github/v/release/khanhduy2311/SGC-RFDETR?logo=github)](https://github.com/khanhduy2311/SGC-RFDETR/releases)
+
+[📄 Báo cáo Word](presentation/Bao_cao_SGC-RFDETR.docx) · [🎞️ Slide 3 phút](presentation/SGC-RFDETR_3_phut.html) · [📊 Số liệu](results/) · [📦 Checkpoint và dataset](https://github.com/khanhduy2311/SGC-RFDETR/releases)
+
+</div>
+
+## 🎯 Bài toán
+
+Khi ảnh drone được thu về 512 × 512, người đi bộ và xe ở xa có thể chỉ chiếm vài pixel. Đồ án kiểm tra độ bất đồng định vị của các nhóm query trong **RF-DETR Small** và bổ sung loss SGC để ưu tiên các vật thể nhỏ. Thí nghiệm mở rộng kiểm tra suy luận chia vùng để tăng chi tiết đầu vào.
+
+## 🧩 Phương pháp
+
+| Giai đoạn | Thao tác |
+|---|---|
+| **Huấn luyện SGC** | Ghép dự đoán theo cùng ground truth → lọc theo xác suất lớp thật × IoU → tạo hộp đồng thuận → thêm L1 có trọng số vào loss gốc. |
+| **Suy luận chia vùng** | Cắt cửa sổ 512 px chồng lấn 20% → chạy G3 trên từng vùng và toàn ảnh → chuyển hộp về ảnh gốc → gộp bằng NMS theo lớp. |
+
+Sơ đồ, công thức loss và lịch λ(t) có trong [slide](presentation/SGC-RFDETR_3_phut.html). Tải HTML về rồi mở trong trình duyệt. Dùng **←/→** để chuyển, **N** để xem lời thoại, **F** để bật toàn màn hình.
+
+## 📈 Kết quả
+
+**B0** là RF-DETR Small chính thức fine-tune trên VisDrone. **G3** bổ sung loss SGC. Trên validation ở cùng suy luận toàn ảnh, G3 tăng trung bình **0,042 điểm AP_small**, với **3/3 seed tăng**. Phép thử toàn ảnh trên test-dev giảm nhẹ AP_small, trung bình **0,017 điểm** trong lượt đánh giá chính.
+
+| VisDrone test-dev · FP32 · trung bình 3 seed | AP nhỏ | AP tổng |
+|---|---:|---:|
+| B0 toàn ảnh | 7,142 | 16,615 |
+| G3 toàn ảnh | 7,124 | 16,571 |
+| B0 chia vùng | 12,380 | 21,374 |
+| **G3 chia vùng** | **12,401** | **21,458** |
+
+G3 chia vùng cao hơn B0 toàn ảnh **5,259 điểm AP_small** và **4,843 điểm AP tổng**. Chia vùng tạo phần lớn mức tăng, đồng thời cần nhiều lượt xử lý mỗi ảnh. Đây là thực nghiệm thăm dò trên test-dev đã được dùng trong các đợt trước. Xem [chênh lệch theo seed](results/refinement.json), [ablation](results/sgc-validation.json) và [đợt crop khi huấn luyện](results/crop-guidance.json).
+
+### 🔍 Inference trên cùng một người đi bộ
+
+| Toàn ảnh · bỏ sót | Chia vùng · phát hiện |
+|:---:|:---:|
+| ![Nhãn thật được đánh dấu vàng, toàn ảnh bỏ sót người đi bộ](examples/g3_detail_0.jpg) | ![Hộp xanh phát hiện người đi bộ khi suy luận chia vùng](examples/g3_detail_512.jpg) |
+
+Cùng checkpoint G3 seed 42 và ảnh validation ID 6472. Sau chia vùng, dự đoán có **score 0,806** và **IoU 0,910** với nhãn. Xem thêm [ví dụ G3 tăng số hộp khớp](examples/largest_TP_gain.jpg), [giảm số hộp khớp](examples/largest_TP_loss.jpg) và [cả hai cùng bỏ sót nhiều](examples/both_miss_many.jpg). Ảnh từ AISKYEYE, Tianjin University. Điều khoản và ghi công ở [datasets](datasets/README.md).
+
+## 🚀 Chạy lại
+
+Yêu cầu Linux, Git, Python 3.10, uv và GPU có driver tương thích CUDA 12.4 để huấn luyện.
+
+```bash
+git clone https://github.com/khanhduy2311/SGC-RFDETR.git
+cd SGC-RFDETR
+bash scripts/setup.sh
+source scripts/activate.sh
+
+# Tải ba ZIP vào data/downloads theo hướng dẫn datasets/README.md.
+python scripts/extract_visdrone.py
+sgc prepare --raw data/raw --output data/visdrone_coco --mode hardlink
+
+sgc train --config configs/B0.yaml
+sgc train --config configs/G3.yaml --baseline-run runs/B0_seed42
+sgc evaluate --run runs/G3_seed42 --split valid
+```
+
+- **Mã gốc:** [RF-DETR upstream](https://github.com/roboflow/rf-detr/tree/091ab7f1e6c2d8f44447fc02f78d162ac84226d4) và bản ZIP trong release. `scripts/vendor.py` tải đúng commit và áp dụng [patch](patches/rfdetr-sgc.patch).
+- **Mã cải tiến:** [loss SGC](src/sgc_rfdetr/loss.py), [huấn luyện](src/sgc_rfdetr/training.py), [chia vùng và gộp hộp](src/sgc_rfdetr/refinement.py) và [thực nghiệm crop](scripts/crop_student.py).
+- **Tái lập:** [hướng dẫn checkpoint](models/README.md), [giao thức đánh giá](docs/EVALUATION.md) và [ma trận thí nghiệm](docs/EXPERIMENTS.md).
+
+## 📚 Tham khảo
+
+[RF-DETR — Robinson et al.](https://arxiv.org/abs/2511.09554) · [VisDrone — Zhu et al.](https://arxiv.org/abs/2001.06303) · [SAHI — Akyon et al.](https://arxiv.org/abs/2202.06934)

@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "images": 39,
+  "per_image_equal": true,
+  "metric_absolute_differences": {
+    "AP": 7.105427357601002e-14,
+    "AP50": 1.4210854715202004e-13,
+    "AP75": 4.973799150320701e-14,
+    "AR_1": 1.7763568394002505e-15,
+    "AR_10": 6.217248937900877e-14,
+    "AR_100": 3.375077994860476e-13,
+    "AR_500": 8.881784197001252e-14
+  },
+  "tolerance_AP_points": 1e-08,
+  "toolkit_commit": "005445782213e20cb91bc50a597db3dd949e749a",
+  "source_run": ".remote-runs/visdrone_repeat_seed123_20261114/runs/B0_seed123",
+  "checkpoint_sha256": "97a5098da6419b4f8a5f1913a59b118529712a50cdb9486eac2a22228b2403b2",
+  "scope": "real validation subset; exact TXT serialization; all caps; per-image IoU0.5/0.75"
+}

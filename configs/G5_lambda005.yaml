@@ -1,0 +1,5 @@
+extends: G3.yaml
+name: G5_lambda005
+output_dir: runs/G5_lambda005_seed42
+sgc:
+  lambda_max: 0.05

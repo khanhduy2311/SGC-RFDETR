@@ -1,0 +1,3 @@
+extends: base.yaml
+name: B0
+output_dir: runs/B0_seed42

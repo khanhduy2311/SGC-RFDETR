@@ -1,0 +1,6 @@
+extends: G3.yaml
+name: G4_no_warmup
+output_dir: runs/G4_no_warmup_seed42
+sgc:
+  warmup_epochs: 0.0
+  ramp_epochs: 0.0

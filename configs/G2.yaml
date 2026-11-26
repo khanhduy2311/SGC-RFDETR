@@ -1,0 +1,5 @@
+extends: G1.yaml
+name: G2
+output_dir: runs/G2_seed42
+sgc:
+  scale_weighting: true

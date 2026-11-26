@@ -1,0 +1,12 @@
+{
+  "threshold": 0.3,
+  "iou": 0.5,
+  "seed": 42,
+  "policy": "post-test descriptive TP gain/loss, both misses, density; no tuning",
+  "images": {
+    "largest_TP_gain": 7376,
+    "largest_TP_loss": 7391,
+    "both_miss_many": 7478,
+    "densest": 7478
+  }
+}

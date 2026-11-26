@@ -1,0 +1,11 @@
+{
+  "rf-detr": {
+    "url": "https://github.com/roboflow/rf-detr.git",
+    "commit": "091ab7f1e6c2d8f44447fc02f78d162ac84226d4",
+    "patch": "patches/rfdetr-sgc.patch"
+  },
+  "visdrone-det-toolkit": {
+    "url": "https://github.com/VisDrone/VisDrone2018-DET-toolkit.git",
+    "commit": "005445782213e20cb91bc50a597db3dd949e749a"
+  }
+}

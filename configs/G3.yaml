@@ -1,0 +1,5 @@
+extends: G2.yaml
+name: G3
+output_dir: runs/G3_seed42
+sgc:
+  reliability: true

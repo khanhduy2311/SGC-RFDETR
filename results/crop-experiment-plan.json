@@ -1,0 +1,29 @@
+{
+  "baselines": {
+    "42": ".remote-runs/visdrone_B0_seed42_20261111/run",
+    "123": ".remote-runs/visdrone_repeat_seed123_20261114/runs/B0_seed123",
+    "2026": ".remote-runs/visdrone_repeat_seed2026_20261114/runs/B0_seed2026"
+  },
+  "start": 1795329339.7948134,
+  "deadline": 1795502139.7948163,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 4,
+  "teacher_seed": 42,
+  "diagnostic_images": 200,
+  "window": 512,
+  "lr": 1e-05,
+  "encoder_lr": 1e-06,
+  "loss_weight": 0.1,
+  "primary": "Single full-image AP_small; report C-A, C-B, B-A with overall AP by seed. Raw positive delta; assess replication separately.",
+  "test": "Previously observed test-dev. Fixed final epoch for all arms. No winner selection by test.",
+  "arms": {
+    "A": "paired full image views",
+    "B": "full image and supervised crop",
+    "C": "same B plus matched group guidance from a frozen B0 crop teacher"
+  },
+  "gate": "train diagnostic: at least 10% of all small GT in selected windows have class-matched crop teacher IoU >=0.5, and mean paired crop-minus-full IoU >0 (unmatched=0); report out-of-window coverage separately"
+}

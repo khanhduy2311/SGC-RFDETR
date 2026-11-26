@@ -1,0 +1,5 @@
+extends: base.yaml
+name: G0
+output_dir: runs/G0_seed42
+sgc:
+  supervised_scale: true

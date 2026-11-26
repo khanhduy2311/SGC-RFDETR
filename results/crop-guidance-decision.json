@@ -1,0 +1,44 @@
+{
+  "verdict": "Bằng chứng ghép cặp trên ba seed cho đóng góp riêng của hướng dẫn chưa đầy đủ.",
+  "details": [
+    "C-B trên test-dev: ΔAP_small -0.0376 điểm, ΔAP -0.0297 điểm, 0/1 seed tăng.",
+    "C-A trên test-dev: ΔAP_small +0.0814 điểm, ΔAP +0.3077 điểm, 1/1 seed tăng.",
+    "C-B0 trên test-dev: ΔAP_small -0.0053 điểm, ΔAP +0.1340 điểm, 0/1 seed tăng."
+  ],
+  "recall_intervals": [
+    [
+      42,
+      "valid",
+      "+0.1193",
+      "+0.6084"
+    ],
+    [
+      42,
+      "test",
+      "+0.0379",
+      "+0.3584"
+    ]
+  ],
+  "states": {
+    "training": {
+      "status": "finished_seed42",
+      "completed": [
+        42
+      ],
+      "pending": [
+        123,
+        2026
+      ]
+    },
+    "evaluation": {
+      "status": "finished_seed42",
+      "completed": [
+        42
+      ],
+      "pending": [
+        123,
+        2026
+      ]
+    }
+  }
+}

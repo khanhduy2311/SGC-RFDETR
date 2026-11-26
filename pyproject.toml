@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sgc-rfdetr"
+version = "0.1.0"
+description = "Reproducible scale-guided cross-group consistency research on VisDrone"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26,<2", "Pillow>=10,<12", "PyYAML>=6,<7",
+  "scipy>=1.11,<2", "pycocotools>=2.0.7,<3", "matplotlib>=3.8,<4",
+  "torch>=2.6,<2.7", "torchvision>=0.21,<0.22",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.9,<1"]
+
+[project.scripts]
+sgc = "sgc_rfdetr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["integration: requires the pinned RF-DETR training dependencies", "gpu: exercises a real CUDA model"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+exclude = ["third_party", ".venv", "env", ".cache", "runs", "data"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
