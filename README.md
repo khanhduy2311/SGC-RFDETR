@@ -19,6 +19,17 @@
 
 Khi ảnh drone được thu về 512 × 512, người đi bộ và xe ở xa có thể chỉ chiếm vài pixel. Đồ án kiểm tra độ bất đồng định vị của các nhóm query trong **RF-DETR Small** và bổ sung loss SGC để ưu tiên các vật thể nhỏ. Thí nghiệm mở rộng kiểm tra suy luận chia vùng để tăng chi tiết đầu vào.
 
+### 🔎 Giới hạn độ phân giải của RF-DETR trên ảnh drone
+
+Paper RF-DETR ghi nhận rằng tăng độ phân giải đầu vào giúp phát hiện vật thể nhỏ tốt hơn nhưng làm tăng thời gian suy luận. Hai hình dưới minh họa sự đánh đổi này bằng **cùng một người đi bộ trong ảnh VisDrone validation số 6472**. Cả hai vùng được phóng lên để dễ quan sát. [Paper RF-DETR, mục 3 – Image Resolution](https://arxiv.org/html/2511.09554v1#S3)
+
+| Ảnh gốc · 1.920 × 1.080 | Sau khi thu toàn ảnh về 512 × 512 |
+|:---:|:---:|
+| ![Người đi bộ trong khung xanh trên ảnh gốc](examples/resolution-original.jpg) | ![Cùng người đi bộ trong khung vàng sau khi thu nhỏ toàn ảnh](examples/resolution-512.jpg) |
+| Hộp nhãn rộng **11 px**, cao **30 px** | Hộp nhãn chỉ còn khoảng **3 × 14 px** |
+
+Khung màu đánh dấu vị trí nhãn thật. Ở đầu vào 512 × 512, người đi bộ chỉ còn rộng khoảng ba pixel. [Cặp ảnh dự đoán bên dưới](#-inference-trên-cùng-một-người-đi-bộ) cho thấy cùng checkpoint G3 phát hiện người này khi chạy chia vùng.
+
 ## 🧩 Phương pháp
 
 | Giai đoạn | Thao tác |
