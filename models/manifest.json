@@ -2,109 +2,145 @@
   {
     "name": "B0_seed42",
     "asset": "B0_seed42.pt",
-    "bytes": 127455650,
-    "config": "models/B0_seed42/config.json"
+    "bytes": 127455354,
+    "config": "models/B0_seed42/config.json",
+    "sha256": "88432c881117811b16cad8bd43be5ac4cbf3ed74bdc19fd0a6e11f4aaacfe169",
+    "original_sha256": "7246c400b88cdba0509b6fbd617618f44100216b7d84382d8cc98b85fcd753b2"
   },
   {
     "name": "G3_seed42",
     "asset": "G3_seed42.pt",
-    "bytes": 127455650,
-    "config": "models/G3_seed42/config.json"
+    "bytes": 127455354,
+    "config": "models/G3_seed42/config.json",
+    "sha256": "94196c9be446816bb542d84c7f916661c096131e67b4a022d5eaad4d3bbf3fe2",
+    "original_sha256": "ab3a0ed18ef8a1175cddd27a6c5949c072ea081765d16fad4e023ffe4999d83e"
   },
   {
     "name": "B0_seed123",
     "asset": "B0_seed123.pt",
-    "bytes": 127455650,
-    "config": "models/B0_seed123/config.json"
+    "bytes": 127455846,
+    "config": "models/B0_seed123/config.json",
+    "sha256": "ffba97a7f22f0e82fe825a8d2d2aa759692808890b977993e103e209a8134e57",
+    "original_sha256": "97a5098da6419b4f8a5f1913a59b118529712a50cdb9486eac2a22228b2403b2"
   },
   {
     "name": "B0_seed2026",
     "asset": "B0_seed2026.pt",
-    "bytes": 127455650,
-    "config": "models/B0_seed2026/config.json"
+    "bytes": 127456338,
+    "config": "models/B0_seed2026/config.json",
+    "sha256": "797c930a2489bd1cf4dbe3af875278efd5455bd1b89a775416cb85787e5026b8",
+    "original_sha256": "bbc159c28c2f660f087b62239707c503e6b35d7189001e5a55bf7b4604add6f7"
   },
   {
     "name": "G3_seed2026",
     "asset": "G3_seed2026.pt",
-    "bytes": 127455650,
-    "config": "models/G3_seed2026/config.json"
+    "bytes": 127456338,
+    "config": "models/G3_seed2026/config.json",
+    "sha256": "dfdda240a7983e0c21f348fa9667c50d3dd9e6cac15c1154e6123b05433431e6",
+    "original_sha256": "3ba588aee9248e98d14ac9702470eb9f308b475fd7b4f3d0b939d21efdd7d969"
   },
   {
     "name": "G3_seed123",
     "asset": "G3_seed123.pt",
-    "bytes": 127455650,
-    "config": "models/G3_seed123/config.json"
+    "bytes": 127455846,
+    "config": "models/G3_seed123/config.json",
+    "sha256": "41125dfcc6186d4f66626400bf7faed01f69b79c57e1b5f11d2d60ccc6a0db91",
+    "original_sha256": "f6162705646ba414f70b6bdd646cd5ff4a945e0153d9dec35ee216bcfe321303"
   },
   {
     "name": "G0_seed42",
     "asset": "G0_seed42.pt",
-    "bytes": 127455650,
-    "config": "models/G0_seed42/config.json"
+    "bytes": 127455354,
+    "config": "models/G0_seed42/config.json",
+    "sha256": "71069553680aba126700a0308a4ea22cb73dc4ebb85087f166980c13e74a9354",
+    "original_sha256": "0837aab14fe28463335619af7647ef548ac8b076f3639fb191650510a4bb7f73"
   },
   {
     "name": "G1_seed42",
     "asset": "G1_seed42.pt",
-    "bytes": 127455650,
-    "config": "models/G1_seed42/config.json"
+    "bytes": 127455354,
+    "config": "models/G1_seed42/config.json",
+    "sha256": "0e8c32203742c2b257ca6007b8bcf2069846a24ef6cb3a4f4e491d6f60059ce4",
+    "original_sha256": "b82122cd5a4be5aff5c556d6dbac02cf190ae8626978de22641dc0f2e725d488"
   },
   {
     "name": "G2_seed42",
     "asset": "G2_seed42.pt",
-    "bytes": 127455650,
-    "config": "models/G2_seed42/config.json"
+    "bytes": 127455354,
+    "config": "models/G2_seed42/config.json",
+    "sha256": "0af6d6a9325ed8ed3aa14e9bd8de648d60b4adfa0522dad930c334035b684db7",
+    "original_sha256": "9d2866e6fb58051f466ad680b6476130b6b6e440ba8bebb5330559183bdb1c7e"
   },
   {
     "name": "R010_seed42",
     "asset": "R010_seed42.pt",
-    "bytes": 127455650,
-    "config": "models/R010_seed42/config.json"
+    "bytes": 127456338,
+    "config": "models/R010_seed42/config.json",
+    "sha256": "cd69a6a7ad217ea271c2d22d07fb815eb65dee1fa8e5cc2a79f08bb61698cec0",
+    "original_sha256": "5b2c9b3b70be9006645c2d8db8285aee90a353ea22c0ecec50ee1e9b66058b9d"
   },
   {
     "name": "R005_seed42",
     "asset": "R005_seed42.pt",
-    "bytes": 127455650,
-    "config": "models/R005_seed42/config.json"
+    "bytes": 127456338,
+    "config": "models/R005_seed42/config.json",
+    "sha256": "9d656505c7527cd8fe7e6ee552dccf89f2a7e186bf279b4fba27cc4715b56833",
+    "original_sha256": "e01d1a15def3683881bb0cf0ddc11d471c2d7b5f8efdd3fe742dea8a09c418eb"
   },
   {
     "name": "L100_seed42",
     "asset": "L100_seed42.pt",
-    "bytes": 127455650,
-    "config": "models/L100_seed42/config.json"
+    "bytes": 127456338,
+    "config": "models/L100_seed42/config.json",
+    "sha256": "c864fb4ee109a1a8a9a3778e2ad2c138866168f0acb62603f0a1aab74c15127b",
+    "original_sha256": "d2f4f475f2ca9eab78958262f5806cba8bcdce6d3064edb51bcd10df4b213895"
   },
   {
     "name": "R020_seed42",
     "asset": "R020_seed42.pt",
-    "bytes": 127455650,
-    "config": "models/R020_seed42/config.json"
+    "bytes": 127456338,
+    "config": "models/R020_seed42/config.json",
+    "sha256": "b535313598ad08e2d472c6af1f417b73d8bb22c3278d773c7a97a4768e297e9c",
+    "original_sha256": "ea66d32848194ce131c7ccb4dd07e7fcfff006bfb80775197b3432a1e76490ca"
   },
   {
     "name": "L100_seed2026",
     "asset": "L100_seed2026.pt",
-    "bytes": 127455650,
-    "config": "models/L100_seed2026/config.json"
+    "bytes": 127457322,
+    "config": "models/L100_seed2026/config.json",
+    "sha256": "4163c0bc36f08a92955d9c128277d8e3792a2dddd81fe62fe82f6c235bc85349",
+    "original_sha256": "bbbf959a479722d6f122fcc82dc0de4afb86dfe051ebba0ed9820737dff981cc"
   },
   {
     "name": "L100_seed123",
     "asset": "L100_seed123.pt",
-    "bytes": 127455650,
-    "config": "models/L100_seed123/config.json"
+    "bytes": 127456830,
+    "config": "models/L100_seed123/config.json",
+    "sha256": "bc458a02b77fe11f74ff679311c7f26ba6aacaeba9c6588ae880644d9073bf62",
+    "original_sha256": "a60e0603058c6d7abadd5d6f5e054e1b8d813131c1e9c72d86fea2a150de9c0f"
   },
   {
     "name": "CropA_seed42",
     "asset": "CropA_seed42.pt",
-    "bytes": 127493410,
-    "config": "models/CropA_seed42/config.json"
+    "bytes": 127489406,
+    "config": "models/CropA_seed42/config.json",
+    "sha256": "64b471dd586dc76f02e6e0bdf4f38d8538dc3df6fc5ae7ebcb6f45e732141a71",
+    "original_sha256": "22647fd5ab6cdf12f0b8fa13306382a9a28f7462c2aa30ae336e3ab945422971"
   },
   {
     "name": "CropB_seed42",
     "asset": "CropB_seed42.pt",
-    "bytes": 127493410,
-    "config": "models/CropB_seed42/config.json"
+    "bytes": 127489406,
+    "config": "models/CropB_seed42/config.json",
+    "sha256": "724c8ca2ec5518bb848152358693290afb73ce6487ab3f50dab7aade18f869ac",
+    "original_sha256": "418594469cff8a3ff4f8e8361bc1b527e4a0c0ed3ab05c4f46dd2248da84252c"
   },
   {
     "name": "CropC_seed42",
     "asset": "CropC_seed42.pt",
-    "bytes": 127493410,
-    "config": "models/CropC_seed42/config.json"
+    "bytes": 127489406,
+    "config": "models/CropC_seed42/config.json",
+    "sha256": "e9d3a82adcb1f0c783b9a6da9025560aaff839704420e01dc5afabbaffb89116",
+    "original_sha256": "e0d487999bd52358d3b173635c122afb363ea9e8ceb957d501ddb04f25c210e8"
   }
 ]
