@@ -17,7 +17,7 @@
 
 ## 🎯 Bài toán
 
-Khi ảnh drone được thu về 512 × 512, người đi bộ và xe ở xa có thể chỉ chiếm vài pixel. Đồ án kiểm tra độ bất đồng định vị của các nhóm query trong **RF-DETR Small** và bổ sung loss SGC để ưu tiên các vật thể nhỏ. Thí nghiệm mở rộng kiểm tra suy luận chia vùng để tăng chi tiết đầu vào.
+Đồ án nhắm tới **định vị chính xác vật thể nhỏ khi độ phân giải đầu vào bị giới hạn**. Khi thu ảnh drone về 512 × 512, người đi bộ và xe ở xa có thể chỉ rộng vài pixel. Với hai hộp rộng 3 pixel, cùng kích thước và cùng tọa độ dọc, lệch ngang 1 pixel làm IoU giảm từ 1,00 xuống 0,50. Đồ án kiểm tra độ bất đồng định vị của các nhóm query trong **RF-DETR Small** và bổ sung loss SGC để ưu tiên các vật thể nhỏ. Thí nghiệm mở rộng kiểm tra suy luận chia vùng để tăng chi tiết đầu vào.
 
 ### 🔎 Các nhóm query định vị vật thể nhỏ kém nhất quán
 
