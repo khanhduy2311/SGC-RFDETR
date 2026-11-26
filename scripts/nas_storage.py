@@ -9,7 +9,6 @@ import os
 import socket
 from pathlib import Path
 
-from remote_worker import PREFIX
 
 
 @contextlib.contextmanager
@@ -97,7 +96,7 @@ def job_environment(root: Path, job: Path, gpu_uuid: str | None = None) -> dict[
         "OMP_NUM_THREADS": "4",
         "TOKENIZERS_PARALLELISM": "false",
         "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
-        "SERVER_PATH_PREFIX": PREFIX,
+        "SERVER_PATH_PREFIX": os.environ.get("SERVER_PATH_PREFIX", ""),
         "SGC_SHARED_ARTIFACTS": "1",
         "OCTAVE_HISTFILE": str(cache / "octave_history"),
         "LESSHISTFILE": "/dev/null",
