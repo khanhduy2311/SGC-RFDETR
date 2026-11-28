@@ -66,6 +66,10 @@ Paper RF-DETR ghi nhận sự đánh đổi giữa độ phân giải, khả nă
 
 Cùng checkpoint G3 seed 42 và ảnh validation ID 6472. Sau chia vùng, dự đoán có **score 0,806** và **IoU 0,910** với nhãn. Xem thêm [ví dụ G3 tăng số hộp khớp](examples/largest_TP_gain.jpg), [giảm số hộp khớp](examples/largest_TP_loss.jpg) và [cả hai cùng bỏ sót nhiều](examples/both_miss_many.jpg). Ảnh từ AISKYEYE, Tianjin University. Điều khoản và ghi công ở [datasets](datasets/README.md).
 
+## 🖥️ Web demo
+
+Chọn ảnh VisDrone mẫu hoặc tải ảnh của bạn để đối chiếu **B0 toàn ảnh** và **SGC + chia vùng**. Hai khung dùng chung mức phóng, ngưỡng tin cậy và bộ lọc lớp. Ảnh mẫu 6472 có nút soi một người đi bộ và đối chiếu hộp dự đoán với nhãn thật. [Hướng dẫn chạy web demo](web_demo/README.md)
+
 ## 🚀 Chạy lại
 
 Chạy từ thư mục gốc trên Linux x86_64 với Bash, Git, Python 3.10+, uv, curl và GPU NVIDIA tương thích CUDA 12.4. Các lệnh dưới đây tạo bảng chính trên **VisDrone test-dev**, gồm B0 và G3 × toàn ảnh và chia vùng × ba seed. Số COCO của paper được trích từ bài báo.

@@ -5,11 +5,10 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from sgc_rfdetr.inference import predict_image
-from sgc_rfdetr.io import write_json
-from sgc_rfdetr.refinement import merge_tiles, tile_windows
-from sgc_rfdetr.training import load_inference_model
 from sgc_rfdetr.config import CLASSES
+from sgc_rfdetr.inference import predict_with_windows
+from sgc_rfdetr.io import write_json
+from sgc_rfdetr.training import load_inference_model
 
 
 def main():
@@ -28,16 +27,7 @@ def main():
     config = replace(config, amp_dtype="fp32")
     with Image.open(args.image) as source:
         image = source.convert("RGB")
-    records = predict_image(model, config, image)
-    if args.tile:
-        for x1, y1, x2, y2 in tile_windows(image.width, image.height, args.tile):
-            if (x1, y1, x2, y2) == (0, 0, *image.size):
-                continue
-            for record in predict_image(model, config, image.crop((x1, y1, x2, y2))):
-                record["bbox"][0] += x1
-                record["bbox"][1] += y1
-                records.append(record)
-        records = merge_tiles(records, 0, image.width, image.height)
+    records, _ = predict_with_windows(model, config, image, args.tile)
 
     overlay = ImageDraw.Draw(image)
     for record in records:

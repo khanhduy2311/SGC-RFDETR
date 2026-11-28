@@ -18,6 +18,7 @@ from sgc_rfdetr.data import validate_coco
 from sgc_rfdetr.evaluation import coco_metrics, export_visdrone, predictions_to_coco
 from sgc_rfdetr.io import read_json, sha256, write_json
 from sgc_rfdetr.protocol import verify_frozen
+from sgc_rfdetr.refinement import merge_tiles, tile_windows
 from sgc_rfdetr.reporting import plot_coco_report
 from sgc_rfdetr.training import load_inference_model
 from sgc_rfdetr.visdrone import visdrone_metrics
@@ -197,6 +198,23 @@ def predict_image(module, config: Experiment, image: Image.Image) -> list[dict]:
     with torch.inference_mode(), precision_context(config, module.device):
         results = module.postprocess(module.model(tensor), size)
     return predictions_to_coco(results, [{"image_id": torch.tensor(0)}])
+
+
+def predict_with_windows(model, config, image: Image.Image, tile: int = 0) -> tuple[list[dict], int]:
+    """Run the full view and optional overlapping crops; return boxes and forward count."""
+    forwards = 1
+    records = predict_image(model, config, image)
+    if tile:
+        for x1, y1, x2, y2 in tile_windows(image.width, image.height, tile):
+            if (x1, y1, x2, y2) == (0, 0, *image.size):
+                continue
+            forwards += 1
+            for record in predict_image(model, config, image.crop((x1, y1, x2, y2))):
+                record["bbox"][0] += x1
+                record["bbox"][1] += y1
+                records.append(record)
+        records = merge_tiles(records, 0, image.width, image.height)
+    return records, forwards
 
 
 def comparison_demo(

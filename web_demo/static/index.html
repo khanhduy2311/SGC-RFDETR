@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1011" />
+    <title>SGC-RFDETR · Đối chiếu ảnh drone</title>
+    <link rel="icon" href="/static/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell mast">
+        <a class="brand" href="#compare"><img src="/static/mark.svg" alt="" />SGC-RFDETR</a>
+        <nav aria-label="Điều hướng">
+          <a href="#compare">Đối chiếu ảnh</a><a href="#study">Thực nghiệm</a>
+        </nav>
+        <span class="course">CS431 / VisDrone</span>
+      </div>
+    </header>
+    <main class="shell">
+      <section id="compare" aria-labelledby="title">
+        <div class="intro">
+          <div>
+            <h1 id="title">Định vị vật thể nhỏ</h1>
+            <p>Đối chiếu RF-DETR và SGC + chia vùng trên cùng một ảnh drone.</p>
+          </div>
+          <div class="filebox">
+            <button type="button" id="upload">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5" /></svg
+              >Tải ảnh của bạn</button
+            ><small>JPG, PNG, WebP · tối đa 12 MiB</small
+            ><input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+          </div>
+        </div>
+        <div class="gallery" role="group" aria-label="Chọn một ảnh mẫu VisDrone">
+          <span>Ảnh mẫu</span>
+          <button data-sample="6472" aria-pressed="true">
+            <img src="/static/samples/6472.jpg" alt="" /><span>Phố đi bộ<small>VisDrone 6472</small></span>
+          </button>
+          <button data-sample="6622" aria-pressed="false">
+            <img src="/static/samples/6622.jpg" alt="" /><span>Đường đôi<small>VisDrone 6622</small></span>
+          </button>
+          <button data-sample="6882" aria-pressed="false">
+            <img src="/static/samples/6882.jpg" alt="" /><span
+              >Giao thông đô thị<small>VisDrone 6882</small></span
+            >
+          </button>
+        </div>
+        <div class="controls">
+          <div class="source"><strong id="filename">Phố đi bộ</strong><small id="size"></small></div>
+          <label class="range"
+            >Ngưỡng tin cậy <input type="range" id="threshold" min="5" max="95" step="1" value="30" /><output
+              for="threshold"
+              id="confidence"
+              >0,30</output
+            ></label
+          >
+          <label class="select"
+            >Lớp
+            <select id="category">
+              <option value="0">Tất cả các lớp</option>
+            </select></label
+          >
+        </div>
+        <div class="panels">
+          <article class="panel base">
+            <div class="panelhead">
+              <div>
+                <small>Baseline B0</small>
+                <h2>RF-DETR Small</h2>
+              </div>
+              <span class="mode">Toàn ảnh</span>
+            </div>
+            <div class="view">
+              <canvas tabindex="0" id="B0" aria-label="Ảnh với hộp dự đoán của RF-DETR Small"></canvas>
+            </div>
+            <div class="readout">
+              <span><b id="B0-count">—</b> hộp dự đoán</span><small id="B0-stats"></small>
+            </div>
+          </article>
+          <article class="panel ours">
+            <div class="panelhead">
+              <div>
+                <small>Đề xuất G3</small>
+                <h2>SGC + chia vùng</h2>
+              </div>
+              <span class="mode">Toàn ảnh + vùng</span>
+            </div>
+            <div class="view">
+              <canvas tabindex="0" id="G3" aria-label="Ảnh với hộp dự đoán của SGC và chia vùng"></canvas>
+            </div>
+            <div class="readout">
+              <span><b id="G3-count">—</b> hộp dự đoán</span><small id="G3-stats"></small>
+            </div>
+          </article>
+        </div>
+        <div class="tools">
+          <button id="focus" class="outline" disabled>⌖ &nbsp; Soi người đi bộ 11 × 30 px</button
+          ><label class="select"
+            >Phóng đồng bộ
+            <select id="zoom">
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+              <option value="8">8×</option>
+            </select></label
+          ><label class="checkbox"><input type="checkbox" id="labels" /> Hiện lớp và điểm</label>
+        </div>
+        <div class="feedback">
+          <span id="status" role="status" aria-live="polite">Đang mở ảnh mẫu…</span
+          ><button id="retry" class="outline" hidden>Thử lại</button>
+        </div>
+      </section>
+      <details id="study">
+        <summary>Phương pháp và kết quả thực nghiệm <span aria-hidden="true">＋</span></summary>
+        <div class="studybody">
+          <div>
+            <h3>Hai nhánh so sánh</h3>
+            <p>
+              <b>B0.</b> RF-DETR Small chính thức, fine-tune trên VisDrone. Mỗi ảnh được thu về 512 × 512 để
+              suy luận một lần.
+            </p>
+            <p>
+              <b>G3.</b> Khi huấn luyện, loss SGC khuyến khích các nhóm query định vị cùng một vật thể nhất
+              quán hơn, ưu tiên vật thể nhỏ. Khi suy luận, G3 xem cả toàn ảnh và các vùng 512 px chồng lấn
+              20%, sau đó gộp hộp bằng NMS theo lớp với IoU 0,5.
+            </p>
+          </div>
+          <div>
+            <h3>VisDrone test-dev</h3>
+            <table>
+              <caption>
+                FP32 · trung bình 3 seed · đơn vị điểm AP
+              </caption>
+              <thead>
+                <tr>
+                  <th>Cấu hình</th>
+                  <th>AP nhỏ</th>
+                  <th>AP tổng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>B0 toàn ảnh</td>
+                  <td>7,142</td>
+                  <td>16,615</td>
+                </tr>
+                <tr>
+                  <td>G3 toàn ảnh</td>
+                  <td>7,124</td>
+                  <td>16,571</td>
+                </tr>
+                <tr>
+                  <td>B0 chia vùng</td>
+                  <td>12,380</td>
+                  <td>21,374</td>
+                </tr>
+                <tr>
+                  <td>G3 chia vùng</td>
+                  <td>12,401</td>
+                  <td>21,458</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              G3 chia vùng tăng 5,259 điểm AP nhỏ so với B0 toàn ảnh. Chia vùng đóng góp phần lớn mức tăng và
+              cần thêm lượt suy luận.
+            </p>
+          </div>
+        </div>
+      </details>
+    </main>
+    <footer class="shell">
+      <span
+        >Ảnh mẫu © AISKYEYE, Tianjin University ·
+        <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></span
+      ><a href="https://github.com/khanhduy2311/SGC-RFDETR">Mã nguồn ↗</a>
+    </footer>
+  </body>
+</html>
