@@ -11,7 +11,7 @@
 [![VisDrone](https://img.shields.io/badge/Dataset-VisDrone2019--DET-C00000)](https://github.com/VisDrone/VisDrone-Dataset)
 [![Release](https://img.shields.io/github/v/release/khanhduy2311/SGC-RFDETR?logo=github)](https://github.com/khanhduy2311/SGC-RFDETR/releases)
 
-[📄 Báo cáo Word](presentation/Bao_cao_SGC-RFDETR.docx) · [🎞️ Slide 3 phút](presentation/SGC-RFDETR_3_phut.html) · [📊 Số liệu](results/) · [📦 Checkpoint và dataset](https://github.com/khanhduy2311/SGC-RFDETR/releases)
+[📑 Đề cương chi tiết](presentation/De_cuong_SGC-RFDETR_Chi_tiet.docx) · [📄 Báo cáo cuối kỳ](presentation/Bao_cao_SGC-RFDETR.docx) · [🎞️ Slide 3 phút](presentation/SGC-RFDETR_3_phut.html) · [📊 Số liệu](results/) · [📦 Checkpoint và dataset](https://github.com/khanhduy2311/SGC-RFDETR/releases)
 
 </div>
 
