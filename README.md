@@ -68,22 +68,76 @@ Cùng checkpoint G3 seed 42 và ảnh validation ID 6472. Sau chia vùng, dự �
 
 ## 🚀 Chạy lại
 
-Yêu cầu Linux, Git, Python 3.10, uv và GPU có driver tương thích CUDA 12.4 để huấn luyện.
+Chạy từ thư mục gốc trên Linux x86_64 với Bash, Git, Python 3.10+, uv, curl và GPU NVIDIA tương thích CUDA 12.4. Các lệnh dưới đây tạo bảng chính trên **VisDrone test-dev**, gồm B0 và G3 × toàn ảnh và chia vùng × ba seed. Số COCO của paper được trích từ bài báo.
+
+### 1. Cài đúng phiên bản và chuẩn bị dữ liệu
 
 ```bash
 git clone https://github.com/khanhduy2311/SGC-RFDETR.git
 cd SGC-RFDETR
 bash scripts/setup.sh
 source scripts/activate.sh
-
-# Tải ba ZIP vào data/downloads theo hướng dẫn datasets/README.md.
+python -c 'import torch; assert torch.cuda.is_available(), "CUDA unavailable"'
+python -m pytest -q
+mkdir -p data/downloads
+release=https://github.com/khanhduy2311/SGC-RFDETR/releases/download
+for split in train val test-dev; do
+  file="VisDrone2019-DET-$split.zip"
+  curl -fL --retry 3 -C - "$release/visdrone2019-det/$file" -o "data/downloads/$file" || exit 1
+done
 python scripts/extract_visdrone.py
 sgc prepare --raw data/raw --output data/visdrone_coco --mode hardlink
-
-sgc train --config configs/B0.yaml
-sgc train --config configs/G3.yaml --baseline-run runs/B0_seed42
-sgc evaluate --run runs/G3_seed42 --split valid
 ```
+
+### 2A. Chấm lại sáu checkpoint công bố
+
+```bash
+release=https://github.com/khanhduy2311/SGC-RFDETR/releases/download
+for seed in 42 123 2026; do
+  for model in B0 G3; do
+    run="${model}_seed${seed}"
+    mkdir -p "runs/published/$run"
+    cp "models/$run/config.json" "runs/published/$run/config.json"
+    curl -fL --retry 3 -C - "$release/v1.0.0/$run.pt" -o "runs/published/$run/best.pt" || exit 1
+  done
+done
+CUDA_VISIBLE_DEVICES=0 python scripts/reproduce_table.py --runs runs/published
+```
+
+Đọc `outputs/reproduced-table/table.json` để xem từng seed và bốn dòng trung bình. Script kiểm tra SHA-256 checkpoint và nhãn test-dev, rồi chạy 12 lượt đánh giá FP32. Đối chiếu kết quả với bảng phía trên và [số liệu đã công bố](results/refinement.json).
+
+### 2B. Tự huấn luyện từ trọng số RF-DETR Small
+
+Sau bước 1, chạy các lệnh sau nếu muốn tạo checkpoint mới. Baseline và G3 phải có cùng seed. Mỗi lần train chạy 40 epoch.
+
+```bash
+mkdir -p .cache/weights
+curl -fL --retry 3 https://repo.roboflow.com/rfdetr/small_coco/checkpoint_best_regular.pth -o .cache/weights/rf-detr-small.pth
+echo 'd81979a9213a2109345158ce9232668df4c1ae52e9b8db3f2ec0a8cbad959b33  .cache/weights/rf-detr-small.pth' | sha256sum -c - || exit 1
+pairs=()
+for seed in 42 123 2026; do
+  b="runs/retrained/B0_seed$seed"
+  g="runs/retrained/G3_seed$seed"
+  sgc train --config configs/B0.yaml --seed "$seed" --output "$b" || exit 1
+  sgc train --config configs/G3.yaml --seed "$seed" --output "$g" --baseline-run "$b" || exit 1
+  pairs+=("$b" "$g")
+done
+sgc freeze --runs "${pairs[@]}" --output runs/retrained/freeze.json
+CUDA_VISIBLE_DEVICES=0 python scripts/reproduce_table.py --runs runs/retrained --freeze runs/retrained/freeze.json --output outputs/retrained-table
+```
+
+Để tạo bảng B0/G3 **toàn ảnh theo giao thức huấn luyện ban đầu** (slide baseline và so sánh loss SGC), dùng cùng sáu thư mục trong biến Bash `pairs` của bước 2B:
+
+```bash
+for run in "${pairs[@]}"; do
+  sgc evaluate --run "$run" --split valid || exit 1
+  sgc evaluate --run "$run" --split test --freeze runs/retrained/freeze.json || exit 1
+done
+sgc report --runs "${pairs[@]}" --split valid --output outputs/retrained-valid
+sgc report --runs "${pairs[@]}" --split test --output outputs/retrained-test
+```
+
+Checkpoint tự huấn luyện có thể cho sai khác do môi trường phần cứng và phần mềm. Để chạy chẩn đoán H1, dùng `sgc diagnose --run runs/retrained/B0_seed42 --output outputs/H1 --max-images 200`; đối chiếu split và tham số với [giao thức](docs/EVALUATION.md). Các thí nghiệm crop A/B/C có [kết quả riêng](results/crop-guidance.json).
 
 - **Mã gốc:** [RF-DETR upstream](https://github.com/roboflow/rf-detr/tree/091ab7f1e6c2d8f44447fc02f78d162ac84226d4) và bản ZIP trong release. `scripts/vendor.py` tải đúng commit và áp dụng [patch](patches/rfdetr-sgc.patch).
 - **Mã cải tiến:** [loss SGC](src/sgc_rfdetr/loss.py), [huấn luyện](src/sgc_rfdetr/training.py), [chia vùng và gộp hộp](src/sgc_rfdetr/refinement.py) và [thực nghiệm crop](scripts/crop_student.py).
