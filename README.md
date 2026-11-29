@@ -38,9 +38,21 @@ Sơ đồ, công thức loss và lịch λ(t) có trong [slide](presentation/SGC
 
 ## 📈 Kết quả
 
-**B0** là RF-DETR Small chính thức fine-tune trên VisDrone. **G3** bổ sung loss SGC. Trên validation ở cùng suy luận toàn ảnh, G3 tăng trung bình **0,042 điểm AP_small**, với **3/3 seed tăng**. Trên test-dev, lượt đánh giá bổ sung của G3 toàn ảnh đạt **16,677 AP** và **7,153 AP_small**. So với trung bình B0 toàn ảnh (16,618 AP và 7,140 AP_small), chênh lệch lần lượt là **+0,059** và **+0,013 điểm**. [Số liệu bổ sung](results/sgc-test-dev-supplement.json)
+**B0** là RF-DETR Small chính thức được fine-tune trên VisDrone. **G3** dùng cùng kiến trúc và bổ sung loss SGC. Trên validation, khi suy luận toàn ảnh, G3 tăng trung bình **0,042 điểm AP_small** so với B0, với cả **3/3 seed** đều tăng. [Kết quả validation theo seed](results/sgc-validation.json)
 
-Trong đợt chính có đủ ba cặp seed, AP_small trên test-dev của G3 thấp hơn B0 trung bình 0,017 điểm. Lượt bổ sung chỉ có hai chỉ số tổng hợp. Bảng dưới trình bày thí nghiệm FP32 riêng để đo tác động của chia vùng. [Kết quả ghép cặp](results/sgc-test-dev.json)
+### Suy luận toàn ảnh trên VisDrone test-dev
+
+| Mô hình và lượt đánh giá | AP nhỏ | AP tổng |
+|---|---:|---:|
+| B0 · trung bình ba seed của đợt chính | 7,140 | 16,618 |
+| G3 · lượt đánh giá bổ sung | **7,153** | **16,677** |
+| Chênh lệch so với B0 | **+0,013** | **+0,059** |
+
+Lượt bổ sung có hai chỉ số tổng hợp. Trong đợt chính có đủ ba cặp seed, G3 đạt 7,123 AP nhỏ và 16,577 AP tổng, tương ứng −0,017 và −0,041 điểm so với B0. [Lượt bổ sung](results/sgc-test-dev-supplement.json) · [Đợt chính theo seed](results/sgc-test-dev.json)
+
+### Đối chứng suy luận toàn ảnh và chia vùng
+
+Cả bốn cấu hình dưới đây được đánh giá theo cùng giao thức FP32, trên cùng ba seed.
 
 | VisDrone test-dev · FP32 · trung bình 3 seed | AP nhỏ | AP tổng |
 |---|---:|---:|
@@ -49,7 +61,7 @@ Trong đợt chính có đủ ba cặp seed, AP_small trên test-dev của G3 th
 | B0 chia vùng | 12,380 | 21,374 |
 | **G3 chia vùng** | **12,401** | **21,458** |
 
-G3 chia vùng cao hơn B0 toàn ảnh **5,259 điểm AP_small** và **4,843 điểm AP tổng**. Chia vùng tạo phần lớn mức tăng, đồng thời cần nhiều lượt xử lý mỗi ảnh. Đây là thực nghiệm thăm dò trên test-dev đã được dùng trong các đợt trước. Xem [chênh lệch theo seed](results/refinement.json), [ablation](results/sgc-validation.json) và [đợt crop khi huấn luyện](results/crop-guidance.json).
+G3 chia vùng cao hơn B0 toàn ảnh **5,259 điểm AP_small** và **4,843 điểm AP tổng**. Khi cả hai cùng chia vùng, G3 cao hơn B0 **0,021 điểm AP_small**. Chia vùng tạo phần lớn mức tăng, đồng thời cần nhiều lượt xử lý mỗi ảnh. Đây là thực nghiệm thăm dò trên test-dev đã được dùng trong các đợt trước. Xem [chênh lệch theo seed](results/refinement.json), [ablation](results/sgc-validation.json) và [đợt crop khi huấn luyện](results/crop-guidance.json).
 
 ### Vì sao thử thêm suy luận chia vùng?
 
@@ -110,7 +122,7 @@ done
 CUDA_VISIBLE_DEVICES=0 python scripts/reproduce_table.py --runs runs/published
 ```
 
-Đọc `outputs/reproduced-table/table.json` để xem từng seed và bốn dòng trung bình. Script kiểm tra SHA-256 checkpoint và nhãn test-dev, rồi chạy 12 lượt đánh giá FP32. Đối chiếu kết quả với bảng phía trên và [số liệu đã công bố](results/refinement.json).
+Đọc `outputs/reproduced-table/table.json` để xem từng seed và bốn dòng trung bình. Script kiểm tra SHA-256 checkpoint và nhãn test-dev, rồi chạy 12 lượt đánh giá FP32. Đối chiếu kết quả với bảng **Đối chứng suy luận toàn ảnh và chia vùng** và [số liệu đã công bố](results/refinement.json).
 
 ### 2B. Tự huấn luyện từ trọng số RF-DETR Small
 
