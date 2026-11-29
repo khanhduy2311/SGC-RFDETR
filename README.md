@@ -11,7 +11,7 @@
 [![VisDrone](https://img.shields.io/badge/Dataset-VisDrone2019--DET-C00000)](https://github.com/VisDrone/VisDrone-Dataset)
 [![Release](https://img.shields.io/github/v/release/khanhduy2311/SGC-RFDETR?logo=github)](https://github.com/khanhduy2311/SGC-RFDETR/releases)
 
-[📑 Đề cương chi tiết](presentation/De_cuong_SGC-RFDETR_Chi_tiet.docx) · [📄 Báo cáo cuối kỳ](presentation/Bao_cao_SGC-RFDETR.docx) · [🎞️ Slide 3 phút](presentation/SGC-RFDETR_3_phut.html) · [📊 Số liệu](results/) · [📦 Checkpoint và dataset](https://github.com/khanhduy2311/SGC-RFDETR/releases)
+[📑 Đề cương chi tiết](presentation/De_cuong_SGC-RFDETR_Chi_tiet.docx) · [📄 Báo cáo cuối kỳ](presentation/Bao_cao_SGC-RFDETR.docx) · [🎞️ Slide báo cáo · PDF 12 trang](presentation/SGC-RFDETR_CS431.pdf) · [📊 Số liệu](results/) · [📦 Checkpoint và dataset](https://github.com/khanhduy2311/SGC-RFDETR/releases)
 
 </div>
 
@@ -38,7 +38,17 @@ Sơ đồ, công thức loss và lịch λ(t) có trong [slide](presentation/SGC
 
 ## 📈 Kết quả
 
-**B0** là RF-DETR Small chính thức được fine-tune trên VisDrone. **G3** dùng cùng kiến trúc và bổ sung loss SGC. Trên validation, khi suy luận toàn ảnh, G3 tăng trung bình **0,042 điểm AP_small** so với B0, với cả **3/3 seed** đều tăng. [Kết quả validation theo seed](results/sgc-validation.json)
+**B0** là RF-DETR Small chính thức được fine-tune trên VisDrone. **G3** dùng cùng kiến trúc và bổ sung loss SGC.
+
+### Suy luận toàn ảnh trên VisDrone validation
+
+| Mô hình | AP nhỏ | AP tổng |
+|---|---:|---:|
+| B0 | 10,480 | 20,299 |
+| G3 | 10,522 | 20,251 |
+| G3 − B0 | **+0,042** | **−0,048** |
+
+Cả ba cặp seed đều tăng AP nhỏ. Trung bình, G3 tăng **0,042 điểm AP nhỏ**, còn AP tổng giảm **0,048 điểm**. [Kết quả validation theo seed](results/sgc-validation.json)
 
 ### Suy luận toàn ảnh trên VisDrone test-dev
 
@@ -52,12 +62,14 @@ Khi suy luận toàn ảnh, G3 ở lượt bổ sung cao hơn trung bình B0 c�
 
 ### So sánh suy luận toàn ảnh và chia vùng trên VisDrone test-dev
 
-| Cấu hình | Lượt đánh giá | AP nhỏ | AP tổng |
-|---|---|---:|---:|
-| B0 toàn ảnh | Đợt chính, trung bình 3 seed | 7,140 | 16,618 |
-| G3 toàn ảnh | Lượt bổ sung | 7,153 | 16,677 |
-| B0 chia vùng | Đối chứng FP32, trung bình 3 seed | 12,380 | 21,374 |
-| **G3 chia vùng** | **Đối chứng FP32, trung bình 3 seed** | **12,401** | **21,458** |
+| Cấu hình | Nguồn của điểm AP | AP nhỏ | AP tổng | Giây/ảnh (đối chứng FP32) |
+|---|---|---:|---:|---:|
+| B0 toàn ảnh | Đợt chính, trung bình 3 seed | 7,140 | 16,618 | 0,101 |
+| G3 toàn ảnh | Lượt bổ sung | 7,153 | 16,677 | 0,099 |
+| B0 chia vùng | Đối chứng FP32, trung bình 3 seed | 12,380 | 21,374 | 0,674 |
+| **G3 chia vùng** | **Đối chứng FP32, trung bình 3 seed** | **12,401** | **21,458** | **0,686** |
+
+Cột thời gian dùng cùng lượt đối chứng FP32 cho cả bốn cấu hình. Riêng B0, chia vùng nâng AP nhỏ từ 7,140 lên 12,380 theo hai hàng trong bảng, chênh **5,24 điểm** khi làm tròn. [Thời gian và AP của từng lượt đối chứng](results/refinement.json)
 
 G3 chia vùng đạt kết quả cao nhất trong bốn cấu hình, với **12,401 AP nhỏ** và **21,458 AP tổng**. So với B0 toàn ảnh của đợt chính, chênh lệch giữa hai lượt đánh giá là **+5,261 điểm AP nhỏ** và **+4,840 điểm AP tổng**.
 
