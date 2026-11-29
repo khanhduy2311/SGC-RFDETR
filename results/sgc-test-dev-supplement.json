@@ -1,0 +1,17 @@
+{
+  "split": "VisDrone test-dev",
+  "model": "G3",
+  "inference": "whole image",
+  "unit": "AP points (0–100)",
+  "evaluation": "supplemental",
+  "source": "Run reported by the project author. Per-seed results and evaluation artifacts were not supplied.",
+  "metrics": {
+    "AP": 16.677,
+    "AP_small": 7.153
+  },
+  "baseline_reference": "sgc-test-dev.json#aggregate/B0",
+  "delta_vs_published_B0_mean": {
+    "AP": 0.059,
+    "AP_small": 0.013
+  }
+}

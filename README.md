@@ -38,7 +38,9 @@ Sơ đồ, công thức loss và lịch λ(t) có trong [slide](presentation/SGC
 
 ## 📈 Kết quả
 
-**B0** là RF-DETR Small chính thức fine-tune trên VisDrone. **G3** bổ sung loss SGC. Trên validation ở cùng suy luận toàn ảnh, G3 tăng trung bình **0,042 điểm AP_small**, với **3/3 seed tăng**. Phép thử toàn ảnh trên test-dev giảm nhẹ AP_small, trung bình **0,017 điểm** trong lượt đánh giá chính.
+**B0** là RF-DETR Small chính thức fine-tune trên VisDrone. **G3** bổ sung loss SGC. Trên validation ở cùng suy luận toàn ảnh, G3 tăng trung bình **0,042 điểm AP_small**, với **3/3 seed tăng**. Trên test-dev, lượt đánh giá bổ sung của G3 toàn ảnh đạt **16,677 AP** và **7,153 AP_small**. So với trung bình B0 toàn ảnh (16,618 AP và 7,140 AP_small), chênh lệch lần lượt là **+0,059** và **+0,013 điểm**. [Số liệu bổ sung](results/sgc-test-dev-supplement.json)
+
+Trong đợt chính có đủ ba cặp seed, AP_small trên test-dev của G3 thấp hơn B0 trung bình 0,017 điểm. Lượt bổ sung chỉ có hai chỉ số tổng hợp. Bảng dưới trình bày thí nghiệm FP32 riêng để đo tác động của chia vùng. [Kết quả ghép cặp](results/sgc-test-dev.json)
 
 | VisDrone test-dev · FP32 · trung bình 3 seed | AP nhỏ | AP tổng |
 |---|---:|---:|

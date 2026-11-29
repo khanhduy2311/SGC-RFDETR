@@ -4,6 +4,7 @@
 |---|---|
 | [sgc-validation.json](sgc-validation.json) | B0, G0–G3, ablation và chênh lệch G3 − B0 theo seed |
 | [sgc-test-dev.json](sgc-test-dev.json) | Đánh giá chính, ghép cặp B0 và G3 trên ba seed |
+| [sgc-test-dev-supplement.json](sgc-test-dev-supplement.json) | G3 toàn ảnh, lượt bổ sung trên test-dev và chênh lệch so với trung bình B0 của đợt chính |
 | [refinement.json](refinement.json) | Loss thử nghiệm, kết quả toàn ảnh và chia vùng FP32 |
 | [crop-guidance.json](crop-guidance.json) | Thử nghiệm A/B/C seed 42, validation và test-dev |
 | [freeze.json](freeze.json) | SHA-256 checkpoint và dữ liệu trong lượt đánh giá gốc |
