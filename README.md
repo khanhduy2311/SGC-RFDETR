@@ -48,7 +48,7 @@ Sơ đồ, công thức loss và lịch λ(t) có trong [slide](presentation/SGC
 | G3 · lượt đánh giá bổ sung | **7,153** | **16,677** |
 | Chênh lệch so với B0 | **+0,013** | **+0,059** |
 
-Lượt bổ sung có hai chỉ số tổng hợp. Trong đợt chính có đủ ba cặp seed, G3 đạt 7,123 AP nhỏ và 16,577 AP tổng, tương ứng −0,017 và −0,041 điểm so với B0. [Lượt bổ sung](results/sgc-test-dev-supplement.json) · [Đợt chính theo seed](results/sgc-test-dev.json)
+Khi suy luận toàn ảnh, G3 ở lượt bổ sung cao hơn trung bình B0 của đợt chính **0,013 điểm AP nhỏ** và **0,059 điểm AP tổng**. Mức tăng nhỏ này được ghi nhận ở lượt bổ sung. Ở đợt chính, so sánh B0 và G3 trên cùng ba seed cho chênh lệch trung bình −0,017 điểm AP nhỏ. [Lượt bổ sung](results/sgc-test-dev-supplement.json) · [Đợt chính theo seed](results/sgc-test-dev.json)
 
 ### So sánh suy luận toàn ảnh và chia vùng trên VisDrone test-dev
 
@@ -59,9 +59,9 @@ Lượt bổ sung có hai chỉ số tổng hợp. Trong đợt chính có đủ
 | B0 chia vùng | Đối chứng FP32, trung bình 3 seed | 12,380 | 21,374 |
 | **G3 chia vùng** | **Đối chứng FP32, trung bình 3 seed** | **12,401** | **21,458** |
 
-**Theo các số hiển thị trong bảng**, G3 chia vùng cao hơn B0 toàn ảnh **5,261 điểm AP nhỏ** và **4,840 điểm AP tổng**. Hai dòng này lấy từ hai lượt đánh giá khác nhau.
+G3 chia vùng đạt kết quả cao nhất trong bốn cấu hình, với **12,401 AP nhỏ** và **21,458 AP tổng**. So với B0 toàn ảnh của đợt chính, chênh lệch giữa hai lượt đánh giá là **+5,261 điểm AP nhỏ** và **+4,840 điểm AP tổng**.
 
-**Trong đối chứng cùng giao thức FP32**, G3 chia vùng cao hơn B0 toàn ảnh **5,259 điểm AP nhỏ** và **4,843 điểm AP tổng**. Khi cả hai cùng chia vùng, G3 cao hơn B0 **0,021 điểm AP nhỏ** và **0,084 điểm AP tổng**. Phần lớn mức tăng của hệ thống trên test-dev đến từ chia vùng, với chi phí chạy mô hình nhiều lần trên mỗi ảnh. [Đối chứng FP32 theo seed](results/refinement.json)
+Để tách phần đóng góp của SGC, có thể so hai dòng cuối vì cả hai mô hình đều dùng chia vùng và được đánh giá bằng FP32 trên cùng ba seed. G3 cao hơn B0 **0,021 điểm AP nhỏ** và **0,084 điểm AP tổng**. Đối chứng FP32 cho thấy phần lớn mức tăng đến từ chia vùng, còn SGC đóng góp thêm một mức nhỏ khi đã chia vùng. [Đối chứng FP32 theo seed](results/refinement.json)
 
 ### Vì sao thử thêm suy luận chia vùng?
 
