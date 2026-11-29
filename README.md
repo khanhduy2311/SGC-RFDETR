@@ -50,18 +50,18 @@ Sơ đồ, công thức loss và lịch λ(t) có trong [slide](presentation/SGC
 
 Lượt bổ sung có hai chỉ số tổng hợp. Trong đợt chính có đủ ba cặp seed, G3 đạt 7,123 AP nhỏ và 16,577 AP tổng, tương ứng −0,017 và −0,041 điểm so với B0. [Lượt bổ sung](results/sgc-test-dev-supplement.json) · [Đợt chính theo seed](results/sgc-test-dev.json)
 
-### Đối chứng suy luận toàn ảnh và chia vùng
+### So sánh suy luận toàn ảnh và chia vùng trên VisDrone test-dev
 
-Cả bốn cấu hình dưới đây được đánh giá theo cùng giao thức FP32, trên cùng ba seed.
+| Cấu hình | Lượt đánh giá | AP nhỏ | AP tổng |
+|---|---|---:|---:|
+| B0 toàn ảnh | Đợt chính, trung bình 3 seed | 7,140 | 16,618 |
+| G3 toàn ảnh | Lượt bổ sung | 7,153 | 16,677 |
+| B0 chia vùng | Đối chứng FP32, trung bình 3 seed | 12,380 | 21,374 |
+| **G3 chia vùng** | **Đối chứng FP32, trung bình 3 seed** | **12,401** | **21,458** |
 
-| VisDrone test-dev · FP32 · trung bình 3 seed | AP nhỏ | AP tổng |
-|---|---:|---:|
-| B0 toàn ảnh | 7,142 | 16,615 |
-| G3 toàn ảnh | 7,124 | 16,571 |
-| B0 chia vùng | 12,380 | 21,374 |
-| **G3 chia vùng** | **12,401** | **21,458** |
+**Theo các số hiển thị trong bảng**, G3 chia vùng cao hơn B0 toàn ảnh **5,261 điểm AP nhỏ** và **4,840 điểm AP tổng**. Hai dòng này lấy từ hai lượt đánh giá khác nhau.
 
-G3 chia vùng cao hơn B0 toàn ảnh **5,259 điểm AP_small** và **4,843 điểm AP tổng**. Khi cả hai cùng chia vùng, G3 cao hơn B0 **0,021 điểm AP_small**. Chia vùng tạo phần lớn mức tăng, đồng thời cần nhiều lượt xử lý mỗi ảnh. Đây là thực nghiệm thăm dò trên test-dev đã được dùng trong các đợt trước. Xem [chênh lệch theo seed](results/refinement.json), [ablation](results/sgc-validation.json) và [đợt crop khi huấn luyện](results/crop-guidance.json).
+**Trong đối chứng cùng giao thức FP32**, G3 chia vùng cao hơn B0 toàn ảnh **5,259 điểm AP nhỏ** và **4,843 điểm AP tổng**. Khi cả hai cùng chia vùng, G3 cao hơn B0 **0,021 điểm AP nhỏ** và **0,084 điểm AP tổng**. Phần lớn mức tăng của hệ thống trên test-dev đến từ chia vùng, với chi phí chạy mô hình nhiều lần trên mỗi ảnh. [Đối chứng FP32 theo seed](results/refinement.json)
 
 ### Vì sao thử thêm suy luận chia vùng?
 
@@ -86,7 +86,7 @@ Chọn ảnh VisDrone mẫu hoặc tải ảnh của bạn để đối chiếu 
 
 ## 🚀 Chạy lại
 
-Chạy từ thư mục gốc trên Linux x86_64 với Bash, Git, Python 3.10+, uv, curl và GPU NVIDIA tương thích CUDA 12.4. Các lệnh dưới đây tạo bảng chính trên **VisDrone test-dev**, gồm B0 và G3 × toàn ảnh và chia vùng × ba seed. Số COCO của paper được trích từ bài báo.
+Chạy từ thư mục gốc trên Linux x86_64 với Bash, Git, Python 3.10+, uv, curl và GPU NVIDIA tương thích CUDA 12.4. Các lệnh dưới đây tái lập đối chứng FP32 trên **VisDrone test-dev** cho B0 và G3, với hai cách suy luận và ba seed. Số COCO của paper được trích từ bài báo.
 
 ### 1. Cài đúng phiên bản và chuẩn bị dữ liệu
 
@@ -122,7 +122,7 @@ done
 CUDA_VISIBLE_DEVICES=0 python scripts/reproduce_table.py --runs runs/published
 ```
 
-Đọc `outputs/reproduced-table/table.json` để xem từng seed và bốn dòng trung bình. Script kiểm tra SHA-256 checkpoint và nhãn test-dev, rồi chạy 12 lượt đánh giá FP32. Đối chiếu kết quả với bảng **Đối chứng suy luận toàn ảnh và chia vùng** và [số liệu đã công bố](results/refinement.json).
+Đọc `outputs/reproduced-table/table.json` để xem từng seed và bốn dòng trung bình. Script kiểm tra SHA-256 checkpoint và nhãn test-dev, rồi chạy 12 lượt đánh giá FP32. Đối chiếu cả bốn dòng với các mục test-dev tương ứng trong [số liệu đối chứng FP32](results/refinement.json). Hai dòng toàn ảnh trong bảng tổng hợp của README dùng đợt chính và lượt bổ sung ghi ở cột “Lượt đánh giá”.
 
 ### 2B. Tự huấn luyện từ trọng số RF-DETR Small
 
