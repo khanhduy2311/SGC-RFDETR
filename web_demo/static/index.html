@@ -129,10 +129,20 @@
             </p>
           </div>
           <div>
+            <h3>VisDrone validation</h3>
+            <table>
+              <caption>Suy luận toàn ảnh · trung bình ba seed · đơn vị điểm AP</caption>
+              <thead><tr><th>Cấu hình</th><th>AP nhỏ</th><th>AP tổng</th></tr></thead>
+              <tbody>
+                <tr><td>B0 toàn ảnh</td><td>10,480</td><td>20,299</td></tr>
+                <tr><td>G3 toàn ảnh</td><td>10,522</td><td>20,251</td></tr>
+              </tbody>
+            </table>
+            <p>SGC tăng trung bình 0,042 điểm AP nhỏ, cả ba seed đều tăng. AP tổng giảm 0,048 điểm.</p>
             <h3>VisDrone test-dev</h3>
             <table>
               <caption>
-                FP32 · trung bình 3 seed · đơn vị điểm AP
+                Điểm AP · B0 toàn ảnh lấy từ đợt chính, G3 toàn ảnh từ lượt bổ sung. Hai hàng chia vùng dùng cùng ba seed ở FP32.
               </caption>
               <thead>
                 <tr>
@@ -144,13 +154,13 @@
               <tbody>
                 <tr>
                   <td>B0 toàn ảnh</td>
-                  <td>7,142</td>
-                  <td>16,615</td>
+                  <td>7,140</td>
+                  <td>16,618</td>
                 </tr>
                 <tr>
                   <td>G3 toàn ảnh</td>
-                  <td>7,124</td>
-                  <td>16,571</td>
+                  <td>7,153</td>
+                  <td>16,677</td>
                 </tr>
                 <tr>
                   <td>B0 chia vùng</td>
@@ -165,8 +175,8 @@
               </tbody>
             </table>
             <p>
-              G3 chia vùng tăng 5,259 điểm AP nhỏ so với B0 toàn ảnh. Chia vùng đóng góp phần lớn mức tăng và
-              cần thêm lượt suy luận.
+              So với B0 toàn ảnh trong bảng, G3 chia vùng cao hơn 5,261 điểm AP nhỏ và 4,840 điểm AP tổng.
+              Khi cùng chia vùng, G3 hơn B0 0,021 điểm AP nhỏ và 0,084 điểm AP tổng.
             </p>
           </div>
         </div>
